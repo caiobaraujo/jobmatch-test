@@ -18,8 +18,10 @@
 
     {% elif user.user_type == "CANDIDATE" %}
         <p>
-            Em breve, candidatos poderão visualizar vagas e se candidatar.
+            Como candidato, você pode visualizar vagas disponíveis e se candidatar.
         </p>
+
+        <a class="button" href="{% url 'job_list' %}">Ver vagas disponíveis</a>
 
         <h2>Seu perfil</h2>
 

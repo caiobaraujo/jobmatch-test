@@ -30,9 +30,38 @@
         <dt>Requisitos</dt>
         <dd>{{ job.requirements|linebreaks }}</dd>
     </dl>
+</section>
 
-    <p class="muted">
-        Na próxima etapa, esta tela também terá o acesso aos candidatos inscritos nesta vaga.
-    </p>
+<section class="card mt-24">
+    <h2>Candidatos inscritos</h2>
+
+    {% if applications %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Email</th>
+                    <th>Pretensão salarial</th>
+                    <th>Escolaridade</th>
+                    <th>Experiência</th>
+                    <th>Pontuação</th>
+                    <th>Data da candidatura</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                    <tr>
+                        <td>{{ application.candidate.email }}</td>
+                        <td>R$ {{ application.candidate.candidate_profile.salary_expectation }}</td>
+                        <td>{{ application.candidate.candidate_profile.get_education_level_display }}</td>
+                        <td>{{ application.candidate.candidate_profile.experience }}</td>
+                        <td>{{ application.score }}/2</td>
+                        <td>{{ application.created_at|date:"d/m/Y H:i" }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Esta vaga ainda não recebeu candidatos.</p>
+    {% endif %}
 </section>
 {% endblock %}

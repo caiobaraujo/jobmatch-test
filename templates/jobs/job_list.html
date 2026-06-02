@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Vagas disponíveis | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Vagas disponíveis</h1>
+
+    {% if jobs %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Vaga</th>
+                    <th>Empresa</th>
+                    <th>Faixa salarial</th>
+                    <th>Escolaridade mínima</th>
+                    <th>Candidatos</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                    <tr>
+                        <td>{{ job.title }}</td>
+                        <td>{{ job.company.email }}</td>
+                        <td>{{ job.get_salary_range_display }}</td>
+                        <td>{{ job.get_minimum_education_display }}</td>
+                        <td>{{ job.candidates_count }}</td>
+                        <td>
+                            {% if user.user_type == "CANDIDATE" %}
+                                {% if job.id in already_applied_job_ids %}
+                                    <span class="muted">Já candidatado</span>
+                                {% else %}
+                                    <form method="post" action="{% url 'apply_to_job' job.pk %}">
+                                        {% csrf_token %}
+                                        <button type="submit" class="button">Candidatar-se</button>
+                                    </form>
+                                {% endif %}
+                            {% else %}
+                                <span class="muted">Apenas candidatos</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhuma vaga disponível no momento.</p>
+    {% endif %}
+</section>
+{% endblock %}

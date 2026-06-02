@@ -18,6 +18,8 @@
 
                     {% if user.user_type == "COMPANY" %}
                         <a href="{% url 'company_job_list' %}">Minhas vagas</a>
+                    {% elif user.user_type == "CANDIDATE" %}
+                        <a href="{% url 'job_list' %}">Vagas</a>
                     {% endif %}
 
                     <form action="{% url 'logout' %}" method="post" class="logout-form">

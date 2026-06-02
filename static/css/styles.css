@@ -185,3 +185,7 @@ body {
 .muted {
     color: #6b7280;
 }
+
+.mt-24 {
+    margin-top: 24px;
+}

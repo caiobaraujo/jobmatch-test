@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.models import User
 from .forms import JobForm
-from .models import Job
+from .models import Application, Job
 
 
 def company_required(view_func):
@@ -20,6 +20,51 @@ def company_required(view_func):
         return view_func(request, *args, **kwargs)
 
     return wrapper
+
+
+@login_required
+def job_list(request):
+    jobs = Job.objects.select_related("company").prefetch_related("applications")
+
+    already_applied_job_ids = []
+
+    if request.user.user_type == User.UserType.CANDIDATE:
+        already_applied_job_ids = list(
+            request.user.applications.values_list("job_id", flat=True)
+        )
+
+    return render(
+        request,
+        "jobs/job_list.html",
+        {
+            "jobs": jobs,
+            "already_applied_job_ids": already_applied_job_ids,
+        },
+    )
+
+
+@login_required
+def apply_to_job(request, pk):
+    if request.user.user_type != User.UserType.CANDIDATE:
+        messages.error(request, "Apenas candidatos podem se candidatar a vagas.")
+        return redirect("job_list")
+
+    job = get_object_or_404(Job, pk=pk)
+
+    if request.method == "POST":
+        application, created = Application.objects.get_or_create(
+            job=job,
+            candidate=request.user,
+        )
+
+        if created:
+            messages.success(request, "Candidatura realizada com sucesso.")
+        else:
+            messages.info(request, "Você já se candidatou a esta vaga.")
+
+        return redirect("job_list")
+
+    return redirect("job_list")
 
 
 @company_required
@@ -43,11 +88,17 @@ def job_detail(request, pk):
         company=request.user,
     )
 
+    applications = job.applications.select_related(
+        "candidate",
+        "candidate__candidate_profile",
+    )
+
     return render(
         request,
         "jobs/job_detail.html",
         {
             "job": job,
+            "applications": applications,
         },
     )
 

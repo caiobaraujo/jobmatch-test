@@ -233,3 +233,79 @@ class CompanyJobCrudViewTests(TestCase):
 
         self.assertRedirects(response, reverse("company_job_list"))
         self.assertFalse(Job.objects.filter(pk=job.pk).exists())
+
+class CandidateApplicationViewTests(TestCase):
+    def setUp(self):
+        self.company = User.objects.create_user(
+            email="empresa2@example.com",
+            password="teste12345",
+            user_type=User.UserType.COMPANY,
+        )
+
+        self.candidate = User.objects.create_user(
+            email="candidato2@example.com",
+            password="teste12345",
+            user_type=User.UserType.CANDIDATE,
+        )
+
+        CandidateProfile.objects.create(
+            user=self.candidate,
+            salary_expectation=Decimal("2500.00"),
+            experience="Experiência administrativa.",
+            education_level=CandidateProfile.EducationLevel.GRADUATION,
+        )
+
+        self.job = Job.objects.create(
+            company=self.company,
+            title="Auxiliar Administrativo",
+            salary_range=Job.SalaryRange.BETWEEN_2000_3000,
+            requirements="Boa comunicação e organização.",
+            minimum_education=CandidateProfile.EducationLevel.HIGH_SCHOOL,
+        )
+
+    def test_candidate_can_access_job_list(self):
+        self.client.login(
+            email="candidato2@example.com",
+            password="teste12345",
+        )
+
+        response = self.client.get(reverse("job_list"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Auxiliar Administrativo")
+
+    def test_candidate_can_apply_to_job(self):
+        self.client.login(
+            email="candidato2@example.com",
+            password="teste12345",
+        )
+
+        response = self.client.post(
+            reverse("apply_to_job", kwargs={"pk": self.job.pk})
+        )
+
+        self.assertRedirects(response, reverse("job_list"))
+        self.assertTrue(
+            Application.objects.filter(
+                job=self.job,
+                candidate=self.candidate,
+            ).exists()
+        )
+
+    def test_company_cannot_apply_to_job(self):
+        self.client.login(
+            email="empresa2@example.com",
+            password="teste12345",
+        )
+
+        response = self.client.post(
+            reverse("apply_to_job", kwargs={"pk": self.job.pk})
+        )
+
+        self.assertRedirects(response, reverse("job_list"))
+        self.assertFalse(
+            Application.objects.filter(
+                job=self.job,
+                candidate=self.company,
+            ).exists()
+        )
