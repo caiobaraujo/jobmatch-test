@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Dashboard</h1>
+
+    <p>Você está logado como <strong>{{ user.email }}</strong>.</p>
+    <p>Tipo de usuário: <strong>{{ user.get_user_type_display }}</strong></p>
+
+    {% if user.user_type == "COMPANY" %}
+        <p>
+            Em breve, empresas poderão criar, editar e deletar vagas.
+        </p>
+    {% elif user.user_type == "CANDIDATE" %}
+        <p>
+            Em breve, candidatos poderão visualizar vagas e se candidatar.
+        </p>
+
+        <h2>Seu perfil</h2>
+
+        {% if user.candidate_profile %}
+            <ul>
+                <li>
+                    Pretensão salarial:
+                    R$ {{ user.candidate_profile.salary_expectation }}
+                </li>
+                <li>
+                    Escolaridade:
+                    {{ user.candidate_profile.get_education_level_display }}
+                </li>
+                <li>
+                    Experiência:
+                    {{ user.candidate_profile.experience }}
+                </li>
+            </ul>
+        {% else %}
+            <p>Perfil de candidato ainda não cadastrado.</p>
+        {% endif %}
+    {% endif %}
+</section>
+{% endblock %}

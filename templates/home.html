@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Início | JobMatch{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Sistema de vagas e candidaturas</h1>
+
+    <p>
+        Plataforma simples para empresas publicarem vagas e candidatos se candidatarem.
+    </p>
+
+    {% if user.is_authenticated %}
+        <p>Você está logado como <strong>{{ user.email }}</strong>.</p>
+        <a class="button" href="{% url 'dashboard' %}">Ir para o dashboard</a>
+    {% else %}
+        <div class="actions">
+            <a class="button" href="{% url 'company_signup' %}">Cadastrar empresa</a>
+            <a class="button secondary" href="{% url 'candidate_signup' %}">Cadastrar candidato</a>
+            <a class="button secondary" href="{% url 'login' %}">Entrar</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

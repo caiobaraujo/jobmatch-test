@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Entrar | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Entrar</h1>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        {% if form.non_field_errors %}
+            {% for error in form.non_field_errors %}
+                <p class="error">{{ error }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <button type="submit" class="button">Entrar</button>
+    </form>
+
+    <p>
+        Ainda não tem conta?
+        <a href="{% url 'company_signup' %}">Cadastrar empresa</a>
+        ou
+        <a href="{% url 'candidate_signup' %}">Cadastrar candidato</a>.
+    </p>
+</section>
+{% endblock %}
