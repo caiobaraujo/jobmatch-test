@@ -1,7 +1,10 @@
+import json
 from functools import wraps
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
+from django.db.models import Count
+from django.db.models.functions import TruncMonth
 from django.shortcuts import get_object_or_404, redirect, render
 
 from accounts.models import User
@@ -178,5 +181,49 @@ def job_delete(request, pk):
         "jobs/job_confirm_delete.html",
         {
             "job": job,
+        },
+    )
+
+
+@company_required
+def reports(request):
+    jobs_by_month = (
+        Job.objects.filter(company=request.user)
+        .annotate(month=TruncMonth("created_at"))
+        .values("month")
+        .annotate(total=Count("id"))
+        .order_by("month")
+    )
+
+    applications_by_month = (
+        Application.objects.filter(job__company=request.user)
+        .annotate(month=TruncMonth("created_at"))
+        .values("month")
+        .annotate(total=Count("id"))
+        .order_by("month")
+    )
+
+    job_labels = []
+    job_data = []
+
+    for item in jobs_by_month:
+        job_labels.append(item["month"].strftime("%m/%Y"))
+        job_data.append(item["total"])
+
+    application_labels = []
+    application_data = []
+
+    for item in applications_by_month:
+        application_labels.append(item["month"].strftime("%m/%Y"))
+        application_data.append(item["total"])
+
+    return render(
+        request,
+        "jobs/reports.html",
+        {
+            "job_labels_json": json.dumps(job_labels),
+            "job_data_json": json.dumps(job_data),
+            "application_labels_json": json.dumps(application_labels),
+            "application_data_json": json.dumps(application_data),
         },
     )

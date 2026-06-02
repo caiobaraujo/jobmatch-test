@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Relatórios | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Relatórios</h1>
+
+    <p>
+        Acompanhe a quantidade de vagas criadas e candidaturas recebidas por mês.
+    </p>
+</section>
+
+<section class="card mt-24">
+    <h2>Vagas criadas por mês</h2>
+
+    <div class="chart-container">
+        <canvas id="jobsChart"></canvas>
+    </div>
+</section>
+
+<section class="card mt-24">
+    <h2>Candidatos recebidos por mês</h2>
+
+    <div class="chart-container">
+        <canvas id="applicationsChart"></canvas>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const jobLabels = {{ job_labels_json|safe }};
+    const jobData = {{ job_data_json|safe }};
+
+    const applicationLabels = {{ application_labels_json|safe }};
+    const applicationData = {{ application_data_json|safe }};
+
+    const jobsChartElement = document.getElementById("jobsChart");
+    const applicationsChartElement = document.getElementById("applicationsChart");
+
+    new Chart(jobsChartElement, {
+        type: "bar",
+        data: {
+            labels: jobLabels,
+            datasets: [
+                {
+                    label: "Vagas criadas",
+                    data: jobData
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+    new Chart(applicationsChartElement, {
+        type: "bar",
+        data: {
+            labels: applicationLabels,
+            datasets: [
+                {
+                    label: "Candidatos recebidos",
+                    data: applicationData
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

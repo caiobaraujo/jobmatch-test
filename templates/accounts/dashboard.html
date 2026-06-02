@@ -11,10 +11,13 @@
 
     {% if user.user_type == "COMPANY" %}
         <p>
-            Como empresa, você pode criar, editar e deletar vagas.
+            Como empresa, você pode criar, editar e deletar vagas, além de acompanhar relatórios.
         </p>
 
-        <a class="button" href="{% url 'company_job_list' %}">Gerenciar minhas vagas</a>
+        <div class="actions">
+            <a class="button" href="{% url 'company_job_list' %}">Gerenciar minhas vagas</a>
+            <a class="button secondary" href="{% url 'reports' %}">Ver relatórios</a>
+        </div>
 
     {% elif user.user_type == "CANDIDATE" %}
         <p>

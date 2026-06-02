@@ -18,6 +18,7 @@
 
                     {% if user.user_type == "COMPANY" %}
                         <a href="{% url 'company_job_list' %}">Minhas vagas</a>
+                        <a href="{% url 'reports' %}">Relatórios</a>
                     {% elif user.user_type == "CANDIDATE" %}
                         <a href="{% url 'job_list' %}">Vagas</a>
                     {% endif %}

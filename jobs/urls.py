@@ -11,4 +11,6 @@ urlpatterns = [
     path("minhas-vagas/<int:pk>/", views.job_detail, name="job_detail"),
     path("minhas-vagas/<int:pk>/editar/", views.job_update, name="job_update"),
     path("minhas-vagas/<int:pk>/deletar/", views.job_delete, name="job_delete"),
+
+    path("relatorios/", views.reports, name="reports"),
 ]
