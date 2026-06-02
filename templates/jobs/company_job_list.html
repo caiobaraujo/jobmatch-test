@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Minhas vagas | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="page-header">
+        <div>
+            <h1>Minhas vagas</h1>
+            <p>Gerencie as vagas criadas pela sua empresa.</p>
+        </div>
+
+        <a class="button" href="{% url 'job_create' %}">Criar nova vaga</a>
+    </div>
+
+    {% if jobs %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Vaga</th>
+                    <th>Faixa salarial</th>
+                    <th>Escolaridade mínima</th>
+                    <th>Candidatos</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for job in jobs %}
+                    <tr>
+                        <td>
+                            <a href="{% url 'job_detail' job.pk %}">
+                                {{ job.title }}
+                            </a>
+                        </td>
+                        <td>{{ job.get_salary_range_display }}</td>
+                        <td>{{ job.get_minimum_education_display }}</td>
+                        <td>{{ job.candidates_count }}</td>
+                        <td class="table-actions">
+                            <a href="{% url 'job_detail' job.pk %}">Ver</a>
+                            <a href="{% url 'job_update' job.pk %}">Editar</a>
+                            <a class="danger-link" href="{% url 'job_delete' job.pk %}">Deletar</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Você ainda não criou nenhuma vaga.</p>
+        <a class="button" href="{% url 'job_create' %}">Criar primeira vaga</a>
+    {% endif %}
+</section>
+{% endblock %}

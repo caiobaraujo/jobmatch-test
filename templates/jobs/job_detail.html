@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}{{ job.title }} | JobMatch{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="page-header">
+        <div>
+            <h1>{{ job.title }}</h1>
+            <p>Criada em {{ job.created_at|date:"d/m/Y H:i" }}</p>
+        </div>
+
+        <div class="actions">
+            <a class="button secondary" href="{% url 'company_job_list' %}">Voltar</a>
+            <a class="button" href="{% url 'job_update' job.pk %}">Editar</a>
+            <a class="button danger" href="{% url 'job_delete' job.pk %}">Deletar</a>
+        </div>
+    </div>
+
+    <dl class="detail-list">
+        <dt>Faixa salarial</dt>
+        <dd>{{ job.get_salary_range_display }}</dd>
+
+        <dt>Escolaridade mínima</dt>
+        <dd>{{ job.get_minimum_education_display }}</dd>
+
+        <dt>Número de candidatos</dt>
+        <dd>{{ job.candidates_count }}</dd>
+
+        <dt>Requisitos</dt>
+        <dd>{{ job.requirements|linebreaks }}</dd>
+    </dl>
+
+    <p class="muted">
+        Na próxima etapa, esta tela também terá o acesso aos candidatos inscritos nesta vaga.
+    </p>
+</section>
+{% endblock %}

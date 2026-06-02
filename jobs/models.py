@@ -44,7 +44,7 @@ class Job(models.Model):
         return self.title
 
     def clean(self):
-        if self.company and self.company.user_type != User.UserType.COMPANY:
+        if self.company_id and self.company.user_type != User.UserType.COMPANY:
             raise ValidationError("A vaga precisa estar vinculada a um usuário do tipo empresa.")
 
     def save(self, *args, **kwargs):
@@ -117,10 +117,10 @@ class Application(models.Model):
         return f"{self.candidate.email} -> {self.job.title}"
 
     def clean(self):
-        if self.candidate and self.candidate.user_type != User.UserType.CANDIDATE:
+        if self.candidate_id and self.candidate.user_type != User.UserType.CANDIDATE:
             raise ValidationError("A candidatura precisa estar vinculada a um usuário do tipo candidato.")
 
-        if self.candidate and not hasattr(self.candidate, "candidate_profile"):
+        if self.candidate_id and not hasattr(self.candidate, "candidate_profile"):
             raise ValidationError("O candidato precisa ter um perfil preenchido.")
 
     def save(self, *args, **kwargs):

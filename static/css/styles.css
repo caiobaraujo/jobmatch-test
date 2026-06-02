@@ -15,7 +15,7 @@ body {
 }
 
 .navbar {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 16px;
     display: flex;
@@ -54,7 +54,7 @@ body {
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 32px auto;
     padding: 0 16px;
 }
@@ -67,10 +67,19 @@ body {
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
 .actions {
     display: flex;
     gap: 12px;
     margin-top: 24px;
+    flex-wrap: wrap;
 }
 
 .button {
@@ -87,6 +96,14 @@ body {
 
 .button.secondary {
     background: #4b5563;
+}
+
+.button.danger {
+    background: #b91c1c;
+}
+
+.danger-link {
+    color: #b91c1c;
 }
 
 .form-group {
@@ -121,4 +138,50 @@ body {
 
 .message.success {
     background: #dcfce7;
+}
+
+.message.error {
+    background: #fee2e2;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+}
+
+.table th,
+.table td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    vertical-align: top;
+}
+
+.table th {
+    background: #f9fafb;
+}
+
+.table-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 12px 24px;
+}
+
+.detail-list dt {
+    font-weight: bold;
+}
+
+.detail-list dd {
+    margin: 0;
+}
+
+.muted {
+    color: #6b7280;
 }
