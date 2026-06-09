@@ -30,9 +30,10 @@ class CandidateSignUpForm(UserCreationForm):
         label="Experiência",
         widget=forms.Textarea(attrs={"rows": 4}),
     )
-    education_level = forms.ChoiceField(
+    education_level = forms.TypedChoiceField(
         label="Última escolaridade",
         choices=CandidateProfile.EducationLevel.choices,
+        coerce=int,
     )
 
     class Meta:

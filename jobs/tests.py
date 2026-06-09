@@ -367,3 +367,61 @@ class ReportsViewTests(TestCase):
         response = self.client.get(reverse("reports"))
 
         self.assertRedirects(response, reverse("dashboard"))
+
+
+class ReportsViewTests(TestCase):
+    def setUp(self):
+        self.company = User.objects.create_user(
+            email="empresa-relatorio@example.com",
+            password="teste12345",
+            user_type=User.UserType.COMPANY,
+        )
+
+        self.candidate = User.objects.create_user(
+            email="candidato-relatorio@example.com",
+            password="teste12345",
+            user_type=User.UserType.CANDIDATE,
+        )
+
+        CandidateProfile.objects.create(
+            user=self.candidate,
+            salary_expectation=Decimal("2500.00"),
+            experience="Experiência em rotinas administrativas.",
+            education_level=CandidateProfile.EducationLevel.GRADUATION,
+        )
+
+        self.job = Job.objects.create(
+            company=self.company,
+            title="Analista de Relatórios",
+            salary_range=Job.SalaryRange.BETWEEN_2000_3000,
+            requirements="Conhecimento em análise de dados.",
+            minimum_education=CandidateProfile.EducationLevel.HIGH_SCHOOL,
+        )
+
+        Application.objects.create(
+            job=self.job,
+            candidate=self.candidate,
+        )
+
+    def test_company_can_access_reports(self):
+        self.client.login(
+            email="empresa-relatorio@example.com",
+            password="teste12345",
+        )
+
+        response = self.client.get(reverse("reports"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "jobs/reports.html")
+        self.assertContains(response, "Vagas criadas por mês")
+        self.assertContains(response, "Candidatos recebidos por mês")
+
+    def test_candidate_cannot_access_reports(self):
+        self.client.login(
+            email="candidato-relatorio@example.com",
+            password="teste12345",
+        )
+
+        response = self.client.get(reverse("reports"))
+
+        self.assertRedirects(response, reverse("dashboard"))
